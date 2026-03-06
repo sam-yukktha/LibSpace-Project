@@ -6,20 +6,19 @@ import connectDb from "./Config/db.js";
 import userRouter from "./routes/user.route.js";
 import bookRouter from "./routes/book.route.js";
 
+import path from "path";
+import { fileURLToPath } from "url";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
 const app = express();
 
 app.use(cors());
 app.use(express.json());
+app.use(express.static(path.join(__dirname, "public")));
 
-// Root route
-app.get("/", (req, res) => {
-  res.status(200).json({
-    message: "Welcome to LibSpace API",
-    version: "1.0.0",
-    status: "Running"
-  });
-});
-
+// API Routes
 app.use("/api/auth", userRouter);
 app.use("/api/book", bookRouter);
 
